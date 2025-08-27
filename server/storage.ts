@@ -160,6 +160,125 @@ export class MemStorage implements IStorage {
         correctAnswer: 1,
         explanation: "Neil Armstrong was the first person to walk on the moon during the Apollo 11 mission on July 20, 1969."
       },
+      // More Science & Technology questions
+      {
+        categoryName: "Science & Technology",
+        difficulty: "Easy",
+        question: "What does 'CPU' stand for in computers?",
+        answers: ["Central Processing Unit", "Computer Processing Unit", "Central Power Unit", "Computer Power Unit"],
+        correctAnswer: 0,
+        explanation: "CPU stands for Central Processing Unit, which is the main processor that executes instructions in a computer."
+      },
+      {
+        categoryName: "Science & Technology",
+        difficulty: "Hard",
+        question: "Which element has the atomic number 1?",
+        answers: ["Helium", "Hydrogen", "Lithium", "Carbon"],
+        correctAnswer: 1,
+        explanation: "Hydrogen is the lightest element with atomic number 1, consisting of just one proton."
+      },
+      // More Movies & Entertainment questions
+      {
+        categoryName: "Movies & Entertainment",
+        difficulty: "Easy",
+        question: "In which movie does the character Jack say 'I'm the king of the world!'?",
+        answers: ["Pirates of the Caribbean", "Titanic", "The Matrix", "Avatar"],
+        correctAnswer: 1,
+        explanation: "This famous line is from the 1997 movie Titanic, spoken by Leonardo DiCaprio's character Jack Dawson."
+      },
+      {
+        categoryName: "Movies & Entertainment",
+        difficulty: "Hard",
+        question: "Which animated movie was the first to be completely computer-generated?",
+        answers: ["The Lion King", "Toy Story", "Shrek", "Finding Nemo"],
+        correctAnswer: 1,
+        explanation: "Toy Story (1995) was the first fully computer-animated feature film, produced by Pixar Animation Studios."
+      },
+      // More Sports & Games questions
+      {
+        categoryName: "Sports & Games",
+        difficulty: "Medium",
+        question: "In which sport would you perform a slam dunk?",
+        answers: ["Tennis", "Basketball", "Volleyball", "Soccer"],
+        correctAnswer: 1,
+        explanation: "A slam dunk is a basketball shot where the player jumps and forces the ball through the hoop from above."
+      },
+      {
+        categoryName: "Sports & Games",
+        difficulty: "Hard",
+        question: "Which game company created the Super Mario franchise?",
+        answers: ["Sony", "Nintendo", "Microsoft", "Sega"],
+        correctAnswer: 1,
+        explanation: "Nintendo created the Super Mario franchise, with the first game released in 1985 for the Nintendo Entertainment System."
+      },
+      // Music & Arts questions
+      {
+        categoryName: "Music & Arts",
+        difficulty: "Easy",
+        question: "Which instrument has 88 keys?",
+        answers: ["Guitar", "Piano", "Violin", "Drums"],
+        correctAnswer: 1,
+        explanation: "A standard piano has 88 keys - 52 white keys and 36 black keys."
+      },
+      {
+        categoryName: "Music & Arts",
+        difficulty: "Medium",
+        question: "Who painted the famous artwork 'The Starry Night'?",
+        answers: ["Pablo Picasso", "Vincent van Gogh", "Claude Monet", "Leonardo da Vinci"],
+        correctAnswer: 1,
+        explanation: "The Starry Night was painted by Vincent van Gogh in 1889 while he was at the Saint-Paul-de-Mausole asylum."
+      },
+      // Geography & Travel questions
+      {
+        categoryName: "Geography & Travel",
+        difficulty: "Easy",
+        question: "Which is the largest continent by area?",
+        answers: ["Africa", "Asia", "North America", "Europe"],
+        correctAnswer: 1,
+        explanation: "Asia is the largest continent, covering about 30% of Earth's total land area and 8.7% of Earth's surface."
+      },
+      {
+        categoryName: "Geography & Travel",
+        difficulty: "Medium",
+        question: "What is the capital of Australia?",
+        answers: ["Sydney", "Canberra", "Melbourne", "Perth"],
+        correctAnswer: 1,
+        explanation: "Canberra is the capital city of Australia, located between Sydney and Melbourne."
+      },
+      // Food & Cooking questions
+      {
+        categoryName: "Food & Cooking",
+        difficulty: "Easy",
+        question: "Which spice is derived from the Crocus flower?",
+        answers: ["Turmeric", "Saffron", "Paprika", "Cinnamon"],
+        correctAnswer: 1,
+        explanation: "Saffron is derived from the flower of Crocus sativus and is one of the world's most expensive spices."
+      },
+      {
+        categoryName: "Food & Cooking",
+        difficulty: "Medium",
+        question: "What type of pastry is used to make profiteroles?",
+        answers: ["Phyllo", "Choux", "Puff", "Shortcrust"],
+        correctAnswer: 1,
+        explanation: "Profiteroles are made with choux pastry, a light pastry dough that puffs up when baked."
+      },
+      // Nature & Animals questions
+      {
+        categoryName: "Nature & Animals",
+        difficulty: "Easy",
+        question: "Which animal is known as the 'King of the Jungle'?",
+        answers: ["Tiger", "Lion", "Elephant", "Gorilla"],
+        correctAnswer: 1,
+        explanation: "The lion is traditionally known as the 'King of the Jungle', although lions actually live in savannas, not jungles."
+      },
+      {
+        categoryName: "Nature & Animals",
+        difficulty: "Medium",
+        question: "How many hearts does an octopus have?",
+        answers: ["1", "3", "2", "4"],
+        correctAnswer: 1,
+        explanation: "An octopus has three hearts: two pump blood to the gills, and one pumps blood to the rest of the body."
+      },
     ];
 
     sampleQuestions.forEach(q => {

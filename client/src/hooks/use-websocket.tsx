@@ -12,10 +12,14 @@ export function useWebSocket() {
       const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
       const wsUrl = `${protocol}//${window.location.host}/ws`;
       
+      if (wsRef.current?.readyState === WebSocket.CONNECTING) {
+        return; // Avoid multiple connection attempts
+      }
+      
       wsRef.current = new WebSocket(wsUrl);
 
       wsRef.current.onopen = () => {
-        console.log("WebSocket connected");
+        console.log("WebSocket connected successfully");
         setIsConnected(true);
         
         // Clear any pending reconnection

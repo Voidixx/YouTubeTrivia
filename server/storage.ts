@@ -79,6 +79,18 @@ export class MemStorage implements IStorage {
       { name: "Geography & Travel", emoji: "🌍", description: "Questions about countries, cities, and travel" },
       { name: "Food & Cooking", emoji: "🍳", description: "Questions about cuisine, cooking, and food culture" },
       { name: "Nature & Animals", emoji: "🦁", description: "Questions about wildlife, nature, and biology" },
+      { name: "Video Games", emoji: "🎮", description: "Questions about video games, gaming culture, and esports" },
+      { name: "Anime & Manga", emoji: "🎌", description: "Questions about Japanese animation and manga" },
+      { name: "Internet & Memes", emoji: "🌐", description: "Questions about internet culture, social media, and memes" },
+      { name: "Space & Astronomy", emoji: "🚀", description: "Questions about space exploration and astronomy" },
+      { name: "Cars & Vehicles", emoji: "🚗", description: "Questions about automobiles, motorcycles, and transportation" },
+      { name: "Fashion & Style", emoji: "👗", description: "Questions about fashion, style, and beauty trends" },
+      { name: "Business & Money", emoji: "💼", description: "Questions about business, economics, and finance" },
+      { name: "Health & Fitness", emoji: "💪", description: "Questions about health, fitness, and wellness" },
+      { name: "Books & Literature", emoji: "📚", description: "Questions about books, authors, and literature" },
+      { name: "Celebrities & Fame", emoji: "⭐", description: "Questions about celebrities, influencers, and famous people" },
+      { name: "Social Media", emoji: "📱", description: "Questions about social media platforms and trends" },
+      { name: "YouTube Culture", emoji: "📺", description: "Questions about YouTube, content creators, and viral videos" },
     ];
 
     defaultCategories.forEach(cat => {
@@ -278,6 +290,208 @@ export class MemStorage implements IStorage {
         answers: ["1", "3", "2", "4"],
         correctAnswer: 1,
         explanation: "An octopus has three hearts: two pump blood to the gills, and one pumps blood to the rest of the body."
+      },
+
+      // Video Games questions
+      {
+        categoryName: "Video Games",
+        difficulty: "Easy",
+        question: "What is the best-selling video game of all time?",
+        answers: ["Tetris", "Minecraft", "Grand Theft Auto V", "Super Mario Bros."],
+        correctAnswer: 1,
+        explanation: "Minecraft is the best-selling video game of all time with over 300 million copies sold across all platforms."
+      },
+      {
+        categoryName: "Video Games",
+        difficulty: "Medium",
+        question: "Which company created the game 'Fortnite'?",
+        answers: ["Epic Games", "Activision", "EA Games", "Ubisoft"],
+        correctAnswer: 0,
+        explanation: "Epic Games developed and published Fortnite, which became a global phenomenon in the battle royale genre."
+      },
+      {
+        categoryName: "Video Games",
+        difficulty: "Hard",
+        question: "What does 'RPG' stand for in gaming?",
+        answers: ["Rocket Propelled Grenade", "Role Playing Game", "Real Player Game", "Random Player Generator"],
+        correctAnswer: 1,
+        explanation: "RPG stands for Role Playing Game, a genre where players assume the roles of characters in a fictional setting."
+      },
+
+      // Anime & Manga questions
+      {
+        categoryName: "Anime & Manga",
+        difficulty: "Easy",
+        question: "What is the main character's name in 'Naruto'?",
+        answers: ["Sasuke", "Naruto Uzumaki", "Kakashi", "Sakura"],
+        correctAnswer: 1,
+        explanation: "Naruto Uzumaki is the main protagonist of the anime and manga series Naruto."
+      },
+      {
+        categoryName: "Anime & Manga",
+        difficulty: "Medium",
+        question: "Which anime features characters called 'Titan Shifters'?",
+        answers: ["One Piece", "Attack on Titan", "Dragon Ball", "Demon Slayer"],
+        correctAnswer: 1,
+        explanation: "Attack on Titan (Shingeki no Kyojin) features characters who can transform into Titans, called Titan Shifters."
+      },
+      {
+        categoryName: "Anime & Manga",
+        difficulty: "Hard",
+        question: "What is the name of the notebook in 'Death Note'?",
+        answers: ["Life Note", "Death Note", "Soul Note", "Black Note"],
+        correctAnswer: 1,
+        explanation: "The supernatural notebook that kills people whose names are written in it is called the Death Note."
+      },
+
+      // Internet & Memes questions
+      {
+        categoryName: "Internet & Memes",
+        difficulty: "Easy",
+        question: "What does 'LOL' stand for?",
+        answers: ["Lots of Love", "Laugh Out Loud", "Life of Luxury", "League of Legends"],
+        correctAnswer: 1,
+        explanation: "LOL is a common internet acronym that stands for 'Laugh Out Loud'."
+      },
+      {
+        categoryName: "Internet & Memes",
+        difficulty: "Medium",
+        question: "Which social media platform is known for 280-character limit posts?",
+        answers: ["Instagram", "Twitter/X", "Facebook", "TikTok"],
+        correctAnswer: 1,
+        explanation: "Twitter (now called X) is famous for its character limit on posts, originally 140, then expanded to 280 characters."
+      },
+      {
+        categoryName: "Internet & Memes",
+        difficulty: "Hard",
+        question: "What does 'Sus' mean in internet slang?",
+        answers: ["Super", "Suspicious", "System", "Sunset"],
+        correctAnswer: 1,
+        explanation: "'Sus' is internet slang for 'suspicious', popularized by the game Among Us."
+      },
+
+      // Space & Astronomy questions
+      {
+        categoryName: "Space & Astronomy",
+        difficulty: "Easy",
+        question: "What is the closest planet to the Sun?",
+        answers: ["Venus", "Mercury", "Mars", "Earth"],
+        correctAnswer: 1,
+        explanation: "Mercury is the closest planet to the Sun in our solar system."
+      },
+      {
+        categoryName: "Space & Astronomy",
+        difficulty: "Medium",
+        question: "What company does Elon Musk use for space exploration?",
+        answers: ["Blue Origin", "SpaceX", "NASA", "Virgin Galactic"],
+        correctAnswer: 1,
+        explanation: "SpaceX is Elon Musk's private space exploration company that has revolutionized space travel."
+      },
+      {
+        categoryName: "Space & Astronomy",
+        difficulty: "Hard",
+        question: "How long does it take light from the Sun to reach Earth?",
+        answers: ["8 minutes", "1 hour", "24 hours", "1 second"],
+        correctAnswer: 0,
+        explanation: "Light from the Sun takes approximately 8 minutes and 20 seconds to reach Earth."
+      },
+
+      // YouTube Culture questions
+      {
+        categoryName: "YouTube Culture",
+        difficulty: "Easy",
+        question: "What is the most-watched YouTube video of all time?",
+        answers: ["Gangnam Style", "Baby Shark", "Despacito", "See You Again"],
+        correctAnswer: 1,
+        explanation: "Baby Shark Dance by Pinkfong is the most-watched YouTube video with over 14 billion views."
+      },
+      {
+        categoryName: "YouTube Culture",
+        difficulty: "Medium",
+        question: "Who is known as the highest-paid YouTuber?",
+        answers: ["PewDiePie", "MrBeast", "Ryan Kaji", "Dude Perfect"],
+        correctAnswer: 2,
+        explanation: "Ryan Kaji (Ryan's World) has been consistently ranked as one of the highest-paid YouTubers."
+      },
+      {
+        categoryName: "YouTube Culture",
+        difficulty: "Hard",
+        question: "What year was YouTube founded?",
+        answers: ["2004", "2005", "2006", "2007"],
+        correctAnswer: 1,
+        explanation: "YouTube was founded in February 2005 by Chad Hurley, Steve Chen, and Jawed Karim."
+      },
+
+      // Social Media questions
+      {
+        categoryName: "Social Media",
+        difficulty: "Easy",
+        question: "Which platform is known for disappearing messages?",
+        answers: ["Instagram", "Snapchat", "TikTok", "Facebook"],
+        correctAnswer: 1,
+        explanation: "Snapchat pioneered the concept of disappearing messages and temporary content sharing."
+      },
+      {
+        categoryName: "Social Media",
+        difficulty: "Medium",
+        question: "What is the maximum length of a TikTok video?",
+        answers: ["15 seconds", "60 seconds", "10 minutes", "3 minutes"],
+        correctAnswer: 2,
+        explanation: "TikTok currently allows videos up to 10 minutes long, though it started with much shorter limits."
+      },
+
+      // Cars & Vehicles questions
+      {
+        categoryName: "Cars & Vehicles",
+        difficulty: "Easy",
+        question: "Which company makes the Tesla electric cars?",
+        answers: ["Ford", "Tesla", "BMW", "Toyota"],
+        correctAnswer: 1,
+        explanation: "Tesla, Inc. is the American electric vehicle and clean energy company founded by Elon Musk and others."
+      },
+      {
+        categoryName: "Cars & Vehicles",
+        difficulty: "Medium",
+        question: "What does 'BMW' stand for?",
+        answers: ["British Motor Works", "Bavarian Motor Works", "Berlin Motor Works", "Belgium Motor Works"],
+        correctAnswer: 1,
+        explanation: "BMW stands for Bayerische Motoren Werke, which means Bavarian Motor Works in English."
+      },
+
+      // Business & Money questions
+      {
+        categoryName: "Business & Money",
+        difficulty: "Easy",
+        question: "What cryptocurrency is also known as 'digital gold'?",
+        answers: ["Ethereum", "Bitcoin", "Dogecoin", "Litecoin"],
+        correctAnswer: 1,
+        explanation: "Bitcoin is often referred to as 'digital gold' due to its store of value properties and limited supply."
+      },
+      {
+        categoryName: "Business & Money",
+        difficulty: "Medium",
+        question: "Who is the CEO of Amazon?",
+        answers: ["Jeff Bezos", "Andy Jassy", "Tim Cook", "Satya Nadella"],
+        correctAnswer: 1,
+        explanation: "Andy Jassy became CEO of Amazon in 2021, taking over from founder Jeff Bezos."
+      },
+
+      // Celebrities & Fame questions
+      {
+        categoryName: "Celebrities & Fame",
+        difficulty: "Easy",
+        question: "Which reality TV family is known for 'Keeping Up with...'?",
+        answers: ["The Smiths", "The Kardashians", "The Johnsons", "The Williams"],
+        correctAnswer: 1,
+        explanation: "The Kardashian family starred in 'Keeping Up with the Kardashians' reality TV show."
+      },
+      {
+        categoryName: "Celebrities & Fame",
+        difficulty: "Medium",
+        question: "Which singer is known as 'Queen B'?",
+        answers: ["Rihanna", "Beyoncé", "Taylor Swift", "Ariana Grande"],
+        correctAnswer: 1,
+        explanation: "Beyoncé is commonly referred to as 'Queen B' by her fans and the media."
       },
     ];
 

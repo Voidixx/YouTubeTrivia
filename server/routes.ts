@@ -218,7 +218,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   }
 
   // WebSocket connection handling
-  wss.on('connection', async (ws) => {
+  wss.on('connection', async (ws, req) => {
+    console.log('WebSocket connection attempt from:', req.socket.remoteAddress);
     const clientId = randomUUID();
     const userId = randomUUID();
     
@@ -229,16 +230,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     };
     
     clients.set(clientId, client);
+    console.log(`Client connected: ${clientId}, total clients: ${clients.size}`);
     
     // Send current game state to new client
-    const gameState = await storage.getGameState();
-    ws.send(JSON.stringify({
-      type: 'game_state',
-      data: { ...gameState, participants: clients.size },
-    }));
+    try {
+      const gameState = await storage.getGameState();
+      ws.send(JSON.stringify({
+        type: 'game_state',
+        data: { ...gameState, participants: clients.size },
+      }));
 
-    // Update participant count
-    await broadcastGameState();
+      // Update participant count
+      await broadcastGameState();
+    } catch (error) {
+      console.error('Error sending initial game state:', error);
+    }
 
     ws.on('message', async (data) => {
       try {
@@ -266,8 +272,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
 
     ws.on('close', async () => {
+      console.log(`Client disconnected: ${clientId}, remaining clients: ${clients.size - 1}`);
       clients.delete(clientId);
       await broadcastGameState();
+    });
+
+    ws.on('error', (error) => {
+      console.error(`WebSocket error for client ${clientId}:`, error);
+      clients.delete(clientId);
     });
   });
 
@@ -347,9 +359,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   }
 
   // Initialize the game when server starts
-  setTimeout(async () => {
-    await initializeGame();
-  }, 1000);
+  initializeGame().catch(console.error);
 
   return httpServer;
 }

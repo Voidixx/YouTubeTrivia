@@ -15,37 +15,37 @@ export default function TriviaGame() {
     document.title = "YouTube Trivia - AI-Powered Question Generation";
   }, []);
 
-  if (!isConnected || !gameState) {
-    return (
-      <div className="game-container min-h-screen flex items-center justify-center bg-gradient-to-br from-youtube-dark via-background to-youtube-grey">
-        <div className="text-center space-y-6 p-8">
-          <div className="relative">
-            <div className="w-20 h-20 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
-            <div className="absolute inset-0 w-20 h-20 border-4 border-accent border-b-transparent rounded-full animate-spin mx-auto" style={{ animationDirection: 'reverse', animationDuration: '1.5s' }}></div>
-          </div>
-          <div className="space-y-2">
-            <h2 className="text-2xl font-bold text-foreground">YouTube Trivia</h2>
-            <p className="text-muted-foreground animate-pulse">Connecting to game...</p>
-            <div className="flex justify-center space-x-1 mt-4">
-              <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-              <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-              <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // Show offline mode with default game state if connection fails
+  const defaultGameState = gameState || {
+    phase: 'category_voting' as const,
+    currentRound: null,
+    currentQuestion: null,
+    categories: [
+      { id: '1', name: 'Video Games', emoji: '🎮', description: 'Gaming questions' },
+      { id: '2', name: 'Movies & Entertainment', emoji: '🎬', description: 'Movie questions' },
+      { id: '3', name: 'Science & Technology', emoji: '🧪', description: 'Science questions' },
+      { id: '4', name: 'Sports & Games', emoji: '⚽', description: 'Sports questions' }
+    ],
+    categoryVotes: {},
+    answerVotes: {},
+    participants: isConnected ? gameState?.participants || 1 : 1,
+    countdown: 30,
+    questionNumber: 0,
+    totalQuestions: 15,
+    difficulty: 'Medium',
+    correctAnswer: null,
+    explanation: null,
+  };
 
   const renderGamePhase = () => {
-    switch (gameState.phase) {
+    switch (defaultGameState.phase) {
       case 'category_voting':
         return (
           <CategorySelection
-            categories={gameState.categories}
-            categoryVotes={gameState.categoryVotes}
-            countdown={gameState.countdown}
-            participants={gameState.participants}
+            categories={defaultGameState.categories}
+            categoryVotes={defaultGameState.categoryVotes}
+            countdown={defaultGameState.countdown}
+            participants={defaultGameState.participants}
             onVote={(categoryId) => sendMessage({ type: 'vote_category', data: { categoryId } })}
           />
         );
@@ -53,7 +53,7 @@ export default function TriviaGame() {
       case 'difficulty_selection':
         return (
           <DifficultySelection
-            countdown={gameState.countdown}
+            countdown={defaultGameState.countdown}
             onSelectDifficulty={(difficulty) => sendMessage({ type: 'select_difficulty', data: { difficulty } })}
           />
         );
@@ -61,13 +61,13 @@ export default function TriviaGame() {
       case 'question':
         return (
           <QuestionDisplay
-            question={gameState.currentQuestion}
-            questionNumber={gameState.questionNumber}
-            totalQuestions={gameState.totalQuestions}
-            difficulty={gameState.difficulty}
-            countdown={gameState.countdown}
-            answerVotes={gameState.answerVotes}
-            participants={gameState.participants}
+            question={defaultGameState.currentQuestion}
+            questionNumber={defaultGameState.questionNumber}
+            totalQuestions={defaultGameState.totalQuestions}
+            difficulty={defaultGameState.difficulty}
+            countdown={defaultGameState.countdown}
+            answerVotes={defaultGameState.answerVotes}
+            participants={defaultGameState.participants}
             onVote={(answer) => sendMessage({ type: 'vote_answer', data: { answer } })}
           />
         );
@@ -75,12 +75,12 @@ export default function TriviaGame() {
       case 'results':
         return (
           <ResultsDisplay
-            question={gameState.currentQuestion}
-            correctAnswer={gameState.correctAnswer}
-            explanation={gameState.explanation}
-            answerVotes={gameState.answerVotes}
-            participants={gameState.participants}
-            countdown={gameState.countdown}
+            question={defaultGameState.currentQuestion}
+            correctAnswer={defaultGameState.correctAnswer}
+            explanation={defaultGameState.explanation}
+            answerVotes={defaultGameState.answerVotes}
+            participants={defaultGameState.participants}
+            countdown={defaultGameState.countdown}
           />
         );
       
@@ -98,7 +98,7 @@ export default function TriviaGame() {
               <div className="bg-card rounded-lg p-4">
                 <p className="text-sm text-muted-foreground mb-2">Next game starts in:</p>
                 <div className="text-2xl font-bold text-primary pulse-animation">
-                  {gameState.countdown}s
+                  {defaultGameState.countdown}s
                 </div>
               </div>
             </div>
@@ -116,12 +116,12 @@ export default function TriviaGame() {
 
   return (
     <div className="game-container min-h-screen flex flex-col" data-testid="trivia-game">
-      <GameHeader participants={gameState.participants} />
+      <GameHeader participants={defaultGameState.participants} />
       {renderGamePhase()}
       <GameFooter 
         currentRound={1} 
         gameTime="05:42" 
-        phase={gameState.phase}
+        phase={defaultGameState.phase}
       />
     </div>
   );
